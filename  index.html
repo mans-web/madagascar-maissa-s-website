@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Madagascar</title>
+        <meta name="description" content="La description visible sur les moteurs de recherche">
+        </head>
+        <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.L'extraordinaire île de Madagascar.com">
+        <title> L'extraordinaire île de Madagascar </title>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madagascar - Une Âme Unique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:'calibri', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #fafafa;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                        url('https://foodandsens.com/wp-content/uploads/2020/02/Capture-d’écran-2020-02-28-à-13.57.41-800x540.png') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: white;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0.5rem 2rem;
+        }
+
+        nav a {
+            color: #c0392b;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c0392b;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-alternate {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #c0392b;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #c0392b, transparent);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .content-text {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .content-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffe6e6 0%, #ffe6e6 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 85%;
+            font-weight: 600;
+            color: #c0392b;
+        }
+
+        .image-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            height: 400px;
+        }
+
+        .image-container:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .full-width-image {
+            width: 100%;
+            height: 500px;
+            margin: 3rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .full-width-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quote-block {
+            background: #c0392b;
+            color: white;
+            padding: 3rem;
+            margin: 3rem 0;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-style: italic;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(192, 57, 43, 0.3);
+        }
+
+        .conclusion {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url('https://madagascar-tourisme.com/wp-content/uploads/2017/07/34286851060_6b91d739e7_k2.jpg') center/cover;            color: white;         
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 5rem 2rem;
+            text-align: center;
+
+        }
+
+        .conclusion h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .conclusion-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 2.2;
+        }
+
+        .conclusion-text p {
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 0.5rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>MADAGASCAR</h1>
+            <p class="hero-subtitle">
+                Ce n'est pas seulement une île au large de l'Afrique.<br>
+                C'est un monde à part. Une terre rouge, une nature unique au monde,<br>
+                un peuple au cœur immense.
+            </p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#culture">Culture & Traditions</a></li>
+            <li><a href="#nature">Nature Unique</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#paysages">Paysages</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section Culture -->
+    <section id="culture" class="section section-alternate">
+        <h2 class="section-title fade-in">L'Âme Malgache</h2>
+        
+        <div class="content-grid fade-in">
+            <div class="content-text">
+                <p>À Madagascar, la richesse ne se compte pas en argent, mais en relations humaines. Les Malgaches figurent parmi les peuples les plus accueillants au monde, et ce n'est pas un simple hasard.</p>
+                
+                <p>Chez eux, recevoir quelqu'un relève du devoir sacré, un principe qu'ils nomment <span class="highlight">fihavanana</span>, un mot magnifique qui signifie à la fois solidarité, fraternité et harmonie de vie. Refuser de partager un bol de riz ou un verre d'eau constitue un véritable tabou.</p>
+            </div>
+            <div class="image-container">
+                <img src="https://www.observatoirepharos.com/wp-content/uploads/2020/10/fihavanana-madagascar.jpg" alt="Village malgache traditionnel">
+            </div>
+        </div>
+
+        <div class="quote-block fade-in">
+            "Ny trano tsy vita raha tsy iraisana"<br>
+            <small style="font-size: 0.7em; opacity: 0.9;">Une maison ne se termine pas si on ne s'y met pas à plusieurs</small>
+        </div>
+
+        <div class="content-grid fade-in">
+            <div class="image-container">
+                <img src="https://www.madagascarautrement.com/assets/img/articles/13/article-header.jpg" alt="Cérémonie traditionnelle malgache">
+            </div>
+            <div class="content-text">
+                <p>Le respect des ancêtres imprègne profondément la culture malgache. Loin d'être considérés comme définitivement disparus, les défunts continuent de veiller sur leurs descendants, de les protéger et de les guider.</p>
+                
+                <p>La cérémonie du <span class="highlight">famadihana</span>, ou « retournement des morts », en témoigne de façon spectaculaire. Tous les cinq à sept ans environ, les familles des hauts plateaux exhument les ossements de leurs ancêtres, les enveloppent dans de somptueux tissus de soie rouge, puis dansent avec eux au rythme des tambours.</p>
+            </div>
+        </div>
+
+        <div class="content-text fade-in">
+            <p>Cette île abrite une mosaïque de cultures : une vingtaine de groupes ethniques, Merina, Betsimisaraka, Betsileo, Sakalava, Antandroy et tant d'autres, chacun avec ses danses, sa musique, ses légendes et ses costumes traditionnels. Malgré les cyclones dévastateurs, la pauvreté endémique et l'instabilité politique, les Malgaches conservent un courage remarquable et ce sourire authentique qui touche droit au cœur.</p>
+        </div>
+    </section>
+
+    <!-- Section Nature -->
+    <section id="nature" class="section">
+        <h2 class="section-title fade-in">Un Sanctuaire de Biodiversité</h2>
+        
+        <div class="content-text fade-in">
+            <p>Séparée du reste du monde depuis 88 millions d'années, Madagascar constitue un véritable sanctuaire de la biodiversité : <span class="highlight">plus de 90 % de ses espèces végétales et animales n'existent nulle part ailleurs sur la planète</span>.</p>
+        </div>
+
+        <div class="content-grid fade-in">
+            <div class="content-text">
+                <p>Les vedettes incontestées de cette faune unique sont les lémuriens, avec plus de 110 espèces recensées. Du minuscule microcèbe, qui ne pèse guère plus de 30 grammes, à l'indri dont le chant mélodieux résonne au lever du jour, en passant par le sifaka qui bondit et « danse » debout sur ses pattes arrière, ou encore le célèbre maki catta à la queue rayée, ces primates fascinent les visiteurs.</p>
+                
+                <p>Le fossa, seul grand prédateur de l'île, évoque un félin sauvage d'une agilité extraordinaire. L'île héberge également des caméléons lilliputiens, certains mesurent à peine deux centimètres, plus de 400 espèces de grenouilles aux couleurs éclatantes, des tortues spectaculaires, des oiseaux aux formes surprenantes et des serpents endémiques.</p>
+            </div>
+            <div class="image-container">
+                <img src="https://www.madcameleon.com/storage/2024/10/shutterstock_169578458.jpg" alt="Faune endémique de Madagascar">
+            </div>
+        </div>
+
+        <div class="full-width-image fade-in">
+            <img src="https://www.voyagemadagascar.com/cdn/mg-public/ring_tailed_lemur_826012_1920-MAX-w1000h600.jpg" alt="Avenue des Baobabs Madagascar">
+        </div>
+
+        <div class="content-text fade-in">
+            <p>Le baobab incarne le symbole végétal de Madagascar : sept des huit espèces mondiales y prospèrent. <span class="highlight">L'Avenue des Baobabs</span>, près de Morondava, offre un spectacle magique avec ses géants millénaires alignés le long d'une piste de terre rouge, sublimés par la lumière dorée du couchant. L'île compte aussi plus de 1 000 variétés d'orchidées ainsi que des forêts tropicales luxuriantes.</p>
+        </div>
+    </section>
+
+    <!-- Section Architecture -->
+    <section id="architecture" class="section section-alternate">
+        <h2 class="section-title fade-in">Architecture Traditionnelle</h2>
+        
+        <div class="content-grid fade-in">
+            <div class="image-container">
+                <img src="https://www.madagascarautrement.com/assets/img/articles/25/le-trano-gasy_11.jpg" alt="Maisons traditionnelles malgaches">
+            </div>
+            <div class="content-text">
+                <p>Chaque habitation traditionnelle malgache porte en elle une profonde signification culturelle et spirituelle. Avant même de poser la première pierre, on consulte l'astrologue du village pour déterminer le jour propice à la construction.</p>
+                
+                <p>Les matériaux reflètent les ressources locales : briques d'argile rouge sur les hauts plateaux, feuilles de palmier tressées sur la côte, bois précieux sculpté chez certaines ethnies.</p>
+            </div>
+        </div>
+
+        <div class="content-text fade-in">
+            <p>L'orientation de la demeure obéit à des règles strictes, transmises de génération en génération. La forme rectangulaire domine, avec un axe nord-sud et la façade principale tournée vers l'ouest pour accueillir les derniers rayons du soleil, symbole d'honneur et de connexion avec les ancêtres.</p>
+            
+            <p>Le nord représente la direction sacrée, associée à la puissance et au respect. L'agencement intérieur suit cette cosmogonie : la cuisine occupe le sud-ouest, on dort la tête orientée au nord pour capter la force vitale, tandis que le coin nord-est reste réservé aux cérémonies et à l'accueil des hôtes de marque.</p>
+        </div>
+    </section>
+
+    <!-- Section Paysages -->
+    <section id="paysages" class="section">
+        <h2 class="section-title fade-in">Un Pays, Mille Visages</h2>
+        
+        <div class="content-text fade-in">
+            <p>Madagascar évoque plusieurs pays réunis en un seul territoire. Tous les cent kilomètres, le décor change radicalement, comme si l'on franchissait une frontière invisible.</p>
+        </div>
+
+        <div class="content-grid fade-in">
+            <div class="content-text">
+                <p>Les hauts plateaux déploient des rizières en terrasses à perte de vue, d'un vert lumineux qui contraste avec les collines. Les villages de briques couleur terre cuite ponctuent ce paysage qui rappelle certaines régions d'Asie.</p>
+                
+                <p>Vers l'ouest, l'Avenue des Baobabs compose un tableau féerique. Non loin, les Tsingy de Bemaraha dressent une forêt minérale de pics calcaires, traversés de ponts suspendus.</p>
+            </div>
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Riziere_tananarive.JPG" alt="Rizières en terrasses Madagascar">
+            </div>
+        </div>
+
+        <div class="full-width-image fade-in">
+            <img src="http://www.morondava-autrement.com/medias/album/allee-des-baobabs-coucher-de-soleil.jpg" alt="Plages paradisiaques Madagascar">
+        </div>
+
+        <div class="content-grid fade-in">
+            <div class="image-container">
+                <img src="https://www.tracedirecte.com/media/images/Nosy_be_gaelgogo.width-800.jpg" alt="Tuléar ville du soleil">
+            </div>
+            <div class="content-text">
+                <p>Le nord offre un visage différent : des plages paradisiaques de Nosy Be, où l'eau turquoise invite à la baignade. À l'est, des forêts tropicales denses et humides abritent des cascades.</p>
+                
+                <p>Mais c'est le sud, autour de Tuléar, qui réserve peut-être les plus belles surprises. Tuléar, surnommée <span class="highlight">« la ville du soleil »</span>, jouit d'un ensoleillement exceptionnel tout au long de l'année. Ifaty et Mangily dévoilent des plages de sable immaculé bordées par un lagon turquoise. De juillet à octobre, la saison permet même d'observer les baleines au large.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="conclusion">
+        <h2>Madagascar n'est pas seulement une île mais une âme</h2>
+        <div class="conclusion-text">
+            <p>Madagascar n'est pas parfait.</p>
+            <p>Il y a des défis, des difficultés, des injustices.</p>
+            <p>Mais il y a aussi une beauté rare.</p>
+            <p>Une humanité profonde.</p>
+            <p>Une nature unique au monde.</p>
+            <p>Une culture riche et vivante.</p>
+            <p><strong>Vivre ici, c'est apprendre que la richesse ne se mesure pas en biens matériels. Elle se mesure en sourires, en liens, en traditions, en mémoire.</strong></p>
+            <p></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Madagascar - Une terre d'exception, un peuple au cœur immense</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">© 2026 - Créé avec passion par Maïssa</p>
+    </footer>
+
+    <script>
+        // Smooth scroll pour la navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
